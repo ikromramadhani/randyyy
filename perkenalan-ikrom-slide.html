@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Perkenalan | Ikrom</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+body{
+    background: linear-gradient(120deg,#1d2671,#c33764);
+    height:100vh;
+    overflow:hidden;
+}
+.slide{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+.card{
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    border-radius:20px;
+    padding:40px;
+    max-width:800px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    animation: fadeUp 1s ease;
+}
+h1{
+    font-size:38px;
+    margin-bottom:20px;
+}
+p{
+    font-size:18px;
+    line-height:1.8;
+}
+.nav{
+    position:fixed;
+    bottom:30px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+button{
+    padding:12px 24px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+}
+.next{background:#00e5ff;}
+.prev{background:#ffd166;}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<div class="slide" id="slide1">
+    <div class="card">
+        <h1>Halo 👋</h1>
+        <p>Website ini aku buat sebagai perkenalan singkat.<br>
+        Silakan lihat pelan‑pelan seperti slide presentasi.</p>
+    </div>
+</div>
+
+<div class="slide" id="slide2" style="display:none">
+    <div class="card">
+        <h1>Data Diri</h1>
+        <p>
+        Nama: Muhamad Ikrom Ramadhan<br>
+        Umur: 19 Tahun<br>
+        Asal Kota: Purwokerto
+        </p>
+    </div>
+</div>
+
+<div class="slide" id="slide3" style="display:none">
+    <div class="card">
+        <h1>Hobi</h1>
+        <p>
+        🎸 Bermain gitar<br>
+        🏊 Berenang<br>
+        🥋 Taekwondo<br>
+        🎱 Billiard
+        </p>
+    </div>
+</div>
+
+<div class="slide" id="slide4" style="display:none">
+    <div class="card">
+        <h1>Kepribadian</h1>
+        <p>
+        Saya orang yang cukup tenang,<br>
+        lebih suka komunikasi jelas,<br>
+        dan mengenal seseorang secara bertahap.
+        </p>
+    </div>
+</div>
+
+<div class="slide" id="slide5" style="display:none">
+    <div class="card">
+        <h1>Tujuan</h1>
+        <p>
+        Saya ingin berkenalan dengan kamu secara baik dan sederhana.<br>
+        Jika berkenan, kita bisa saling mengenal lebih lanjut.
+        </p>
+    </div>
+</div>
+
+<div class="nav">
+    <button class="prev" onclick="prevSlide()">◀ Sebelumnya</button>
+    <button class="next" onclick="nextSlide()">Berikutnya ▶</button>
+</div>
+
+<script>
+let current = 1;
+function showSlide(n){
+    for(let i=1;i<=5;i++){
+        document.getElementById('slide'+i).style.display = 'none';
+    }
+    document.getElementById('slide'+n).style.display = 'flex';
+}
+function nextSlide(){
+    if(current < 5){current++; showSlide(current);}
+}
+function prevSlide(){
+    if(current > 1){current--; showSlide(current);}
+}
+</script>
+
+</body>
+</html>
